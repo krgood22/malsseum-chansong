@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142d50">
+  <meta name="description" content="말씀과 찬송 — 성경 읽기, 찬송가, 교독문을 위한 앱">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>말씀과 찬송</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="cross">✦</span><span>말씀과 찬송</span></div>
+    <button id="wakeBtn" class="icon-btn" aria-label="예배 중 화면 유지" title="예배 중 화면 유지">화면 유지</button>
+  </header>
+
+  <main id="app" class="app-shell">
+    <section id="home" class="page active">
+      <div class="welcome">
+        <p class="eyebrow">말씀 안에서, 은혜 안에서</p>
+        <h1>오늘도 평안한<br>하루 되세요.</h1>
+        <p>하나님의 말씀과 찬송으로 하루를 채워보세요.</p>
+      </div>
+      <h2>무엇을 하시겠어요?</h2>
+      <div class="menu-grid">
+        <button class="menu-card" data-go="bible"><span>📖</span><b>성경 읽기</b><small>구약과 신약 말씀</small></button>
+        <button class="menu-card" data-go="hymns"><span>🎵</span><b>찬송가</b><small>가사와 피아노 연주</small></button>
+        <button class="menu-card" data-go="readings"><span>🙏</span><b>교독문</b><small>번호별 · 절기별</small></button>
+        <button class="menu-card" data-go="favorites"><span>🔖</span><b>즐겨찾기</b><small>저장한 항목</small></button>
+      </div>
+      <div class="last-read card">
+        <div><span class="muted">마지막으로 읽은 곳</span><strong id="lastRead">아직 기록이 없어요</strong></div>
+        <button class="text-btn" data-go="bible">이어 읽기 ›</button>
+      </div>
+      <p class="notice">현재는 화면과 기본 동작을 확인하는 초기 버전입니다. 정식 성경·찬송가·교독문 및 반주 자료는 이용 허락을 확인한 뒤 연결합니다.</p>
+    </section>
+
+    <section id="bible" class="page">
+      <div class="page-heading"><p class="eyebrow">BIBLE</p><h1>성경 읽기</h1><p>원하는 책과 장을 선택해 보세요.</p></div>
+      <div class="select-row">
+        <label>성경 <select id="bookSelect"><option>창세기</option><option>출애굽기</option><option>시편</option><option>잠언</option><option>마태복음</option><option>마가복음</option><option>요한복음</option><option>로마서</option></select></label>
+        <label>장 <select id="chapterSelect"></select></label>
+      </div>
+      <article class="reading card">
+        <h2 id="chapterTitle">창세기 1장</h2>
+        <p class="placeholder">정식 개역개정 본문을 연결할 준비 중이에요.</p>
+        <p>성경 본문 이용 허락과 데이터 제공 방식을 확인한 뒤, 이곳에서 본문을 읽을 수 있도록 연결할 예정입니다.</p>
+        <div class="reading-controls">
+          <button id="fontDown" class="secondary-btn">가−</button>
+          <span id="fontLabel">글자 크기</span>
+          <button id="fontUp" class="secondary-btn">가＋</button>
+          <button id="saveBible" class="primary-btn">☆ 즐겨찾기</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="hymns" class="page">
+      <div class="page-heading"><p class="eyebrow">HYMNS</p><h1>찬송가</h1><p>새찬송가 가사와 피아노 반주</p></div>
+      <div class="search-wrap"><input id="hymnSearch" type="search" placeholder="찬송가 번호 또는 제목 검색" aria-label="찬송가 검색"></div>
+      <div class="card empty-state"><span class="large-emoji">🎹</span><h2>찬송가 자료를 준비하고 있어요</h2><p>새찬송가 가사·악보와 피아노 반주 음원의 앱 이용 허락을 확인한 뒤 목록과 재생 기능을 연결할게요.</p></div>
+    </section>
+
+    <section id="readings" class="page">
+      <div class="page-heading"><p class="eyebrow">RESPONSIVE READING</p><h1>교독문</h1><p>번호별 또는 절기별로 찾아보세요.</p></div>
+      <div class="segmented"><button class="selected" data-reading-mode="number">번호별</button><button data-reading-mode="season">절기별</button></div>
+      <div id="readingNumbers" class="reading-list"></div>
+      <div id="readingSeasons" class="reading-list hidden">
+        <button class="list-item">대림절</button><button class="list-item">성탄절</button><button class="list-item">주현절</button><button class="list-item">사순절</button><button class="list-item">종려주일</button><button class="list-item">부활절</button><button class="list-item">성령강림절</button><button class="list-item">추수감사절</button>
+      </div>
+      <div id="readingDetail" class="card detail hidden"><h2 id="readingDetailTitle"></h2><p>정식 교독문 본문을 연결한 뒤 인도자와 회중의 응답을 구분해 표시할 예정입니다.</p><button id="saveReading" class="primary-btn">☆ 즐겨찾기</button></div>
+    </section>
+
+    <section id="favorites" class="page">
+      <div class="page-heading"><p class="eyebrow">MY LIBRARY</p><h1>즐겨찾기</h1><p>이 기기에 저장한 항목이에요.</p></div>
+      <div id="favoriteList" class="card empty-state">아직 저장한 항목이 없어요.</div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="주요 메뉴">
+    <button class="nav-item active" data-go="home"><span>⌂</span>홈</button>
+    <button class="nav-item" data-go="bible"><span>▤</span>성경</button>
+    <button class="nav-item" data-go="hymns"><span>♫</span>찬송가</button>
+    <button class="nav-item" data-go="readings"><span>☷</span>교독문</button>
+    <button class="nav-item" data-go="favorites"><span>☆</span>보관함</button>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
